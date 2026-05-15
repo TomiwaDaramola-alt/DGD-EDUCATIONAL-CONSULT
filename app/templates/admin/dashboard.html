@@ -1,0 +1,185 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+  <h1>Dashboard Overview</h1>
+  <div style="display: flex; gap: var(--space-md);">
+    <span class="badge badge-primary">
+      <i class="fas fa-calendar"></i> {{ now().strftime('%B %d, %Y') }}
+    </span>
+  </div>
+</div>
+
+<!-- Stats Grid -->
+<div class="admin-stats-grid">
+  <div class="admin-stat-card reveal stagger-1">
+    <div class="admin-stat-header">
+      <h3>Total Contacts</h3>
+      <div class="admin-stat-icon blue">
+        <i class="fas fa-users"></i>
+      </div>
+    </div>
+    <div class="admin-stat-value">{{ stats.total_contacts }}</div>
+    <div class="admin-stat-change positive">
+      <i class="fas fa-arrow-up"></i> {{ stats.new_contacts }} new this week
+    </div>
+  </div>
+  
+  <div class="admin-stat-card reveal stagger-2">
+    <div class="admin-stat-header">
+      <h3>Consultations</h3>
+      <div class="admin-stat-icon purple">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+    </div>
+    <div class="admin-stat-value">{{ stats.total_consultations }}</div>
+    <div class="admin-stat-change">
+      <i class="fas fa-clock"></i> {{ stats.pending_consultations }} pending
+    </div>
+  </div>
+  
+  <div class="admin-stat-card reveal stagger-3">
+    <div class="admin-stat-header">
+      <h3>Revenue</h3>
+      <div class="admin-stat-icon gold">
+        <i class="fas fa-naira-sign"></i>
+      </div>
+    </div>
+    <div class="admin-stat-value">₦{{ "{:,.0f}".format(stats.total_revenue / 100) }}</div>
+    <div class="admin-stat-change positive">
+      <i class="fas fa-check-circle"></i> {{ stats.total_payments }} payments
+    </div>
+  </div>
+  
+  <div class="admin-stat-card reveal stagger-4">
+    <div class="admin-stat-header">
+      <h3>Applications</h3>
+      <div class="admin-stat-icon green">
+        <i class="fas fa-file-alt"></i>
+      </div>
+    </div>
+    <div class="admin-stat-value">{{ stats.total_applications }}</div>
+    <div class="admin-stat-change">
+      <i class="fas fa-spinner"></i> {{ stats.active_applications }} active
+    </div>
+  </div>
+</div>
+
+<!-- Recent Contacts -->
+<div class="admin-table-card reveal">
+  <div class="admin-table-header">
+    <h3><i class="fas fa-envelope"></i> Recent Contact Submissions</h3>
+    <a href="{{ url_for('admin.contacts') }}" class="btn btn-primary btn-sm">
+      View All <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for contact in contacts %}
+      <tr>
+        <td><strong>{{ contact.name }}</strong></td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.subject or 'N/A' }}</td>
+        <td>
+          <span class="badge badge-{{ 'success' if contact.status == 'converted' else 'warning' if contact.status == 'contacted' else 'primary' }}">
+            {{ contact.status.title() }}
+          </span>
+        </td>
+        <td>{{ contact.created_at.strftime('%b %d, %Y') }}</td>
+        <td>
+          <button class="btn btn-sm btn-ghost" onclick="updateStatus({{ contact.id }}, 'contacted')">
+            <i class="fas fa-check"></i>
+          </button>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" style="text-align: center; padding: var(--space-2xl); color: var(--neutral-500);">
+          No contacts yet
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Recent Consultations -->
+<div class="admin-table-card reveal" style="margin-top: var(--space-xl);">
+  <div class="admin-table-header">
+    <h3><i class="fas fa-calendar"></i> Recent Consultation Bookings</h3>
+    <a href="{{ url_for('admin.consultations') }}" class="btn btn-primary btn-sm">
+      View All <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Service</th>
+        <th>Country</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Payment</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for consultation in consultations %}
+      <tr>
+        <td><strong>{{ consultation.name }}</strong></td>
+        <td>{{ consultation.service_type or 'General' }}</td>
+        <td>{{ consultation.country or 'N/A' }}</td>
+        <td>{{ consultation.preferred_date.strftime('%b %d, %Y') if consultation.preferred_date else 'TBD' }}</td>
+        <td>
+          <span class="badge badge-{{ 'success' if consultation.status == 'confirmed' else 'warning' if consultation.status == 'pending' else 'primary' }}">
+            {{ consultation.status.title() }}
+          </span>
+        </td>
+        <td>
+          <span class="badge badge-{{ 'success' if consultation.payment_status == 'paid' else 'warning' }}">
+            {{ consultation.payment_status.title() }}
+          </span>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" style="text-align: center; padding: var(--space-2xl); color: var(--neutral-500);">
+          No consultations yet
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateStatus(contactId, status) {
+  fetch(`/admin/contacts/${contactId}/update`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ status: status })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      location.reload();
+    }
+  });
+}
+</script>
+{% endblock %}

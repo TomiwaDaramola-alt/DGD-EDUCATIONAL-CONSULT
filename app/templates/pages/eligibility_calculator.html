@@ -1,0 +1,172 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Eligibility Calculator{% endblock %}
+{% block meta_description %}Free AI-powered eligibility calculator. Check your chances for Australian, Canadian, UK, USA, and New Zealand visas. Get personalized recommendations.{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Visa Eligibility Calculator</h1>
+    <p>Check your chances with our AI-powered assessment tool</p>
+  </div>
+</section>
+
+<section class="calculator-section section-padding">
+  <div class="container">
+    <div class="calculator-container reveal">
+      <div class="calculator-header">
+        <h2><i class="fas fa-calculator"></i> Calculate Your Eligibility</h2>
+        <p>Answer a few questions and get instant feedback on your visa prospects</p>
+      </div>
+      
+      <form id="eligibilityForm" class="calculator-form">
+        <div class="calculator-grid">
+          <div class="form-group">
+            <label class="form-label">Target Country *</label>
+            <select name="target_country" id="targetCountry" class="form-select" required>
+              <option value="">Select country</option>
+              <option value="australia">Australia</option>
+              <option value="canada">Canada</option>
+              <option value="uk">United Kingdom</option>
+              <option value="usa">United States</option>
+              <option value="new_zealand">New Zealand</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Age *</label>
+            <input type="number" name="age" class="form-input" placeholder="25" min="18" max="65" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Highest Education *</label>
+            <select name="education" class="form-select" required>
+              <option value="">Select education</option>
+              <option value="high_school">High School</option>
+              <option value="diploma">Diploma</option>
+              <option value="bachelors">Bachelor's Degree</option>
+              <option value="masters">Master's Degree</option>
+              <option value="phd">PhD / Doctorate</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Work Experience (years) *</label>
+            <input type="number" name="experience" class="form-input" placeholder="3" min="0" max="40" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">English Test *</label>
+            <select name="english_test" class="form-select" required>
+              <option value="">Select test</option>
+              <option value="ielts">IELTS</option>
+              <option value="pte">PTE Academic</option>
+              <option value="toefl">TOEFL iBT</option>
+              <option value="none">None yet</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">English Score</label>
+            <input type="text" name="english_score" class="form-input" placeholder="e.g., 7.0 for IELTS">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Marital Status</label>
+            <select name="marital_status" class="form-select">
+              <option value="single">Single</option>
+              <option value="married">Married</option>
+              <option value="divorced">Divorced</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Do you have a job offer?</label>
+            <select name="job_offer" class="form-select">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group" style="margin-top: var(--space-xl);">
+          <label class="form-label">Email Address *</label>
+          <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" name="phone" class="form-input" placeholder="+234 906 308 6017" required>
+        </div>
+        
+        <button type="submit" id="calculateBtn" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-xl);">
+          <i class="fas fa-calculator"></i> Calculate My Eligibility
+        </button>
+      </form>
+      
+      <!-- Results Panel -->
+      <div id="calculatorResult" class="calculator-result">
+        <div class="result-score">
+          <div class="result-score-number">0</div>
+          <div class="result-score-label">out of 100 points</div>
+        </div>
+        
+        <div class="result-pathway">
+          <h4><i class="fas fa-route"></i> Recommended Pathway</h4>
+          <p class="result-pathway-text" style="margin-top: var(--space-md); font-size: 1.125rem; color: var(--neutral-700);"></p>
+          <div style="margin-top: var(--space-md);">
+            <span class="result-likelihood badge"></span>
+          </div>
+        </div>
+        
+        <div class="result-recommendations-wrapper">
+          <h4><i class="fas fa-lightbulb"></i> Recommendations</h4>
+          <ul class="result-recommendations" style="margin-top: var(--space-md);"></ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: var(--space-xl);">
+          <a href="{{ url_for('main.contact') }}" class="btn btn-accent btn-lg">
+            <i class="fas fa-calendar-check"></i> Book Free Consultation
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section-padding" style="background: white;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Understanding Your Score</h2>
+    </div>
+    
+    <div class="grid grid-3">
+      <div class="card text-center reveal stagger-1">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #d1fae5, #a7f3d0); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 2rem; color: #065f46;">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>70-100 Points</h3>
+        <p style="color: var(--neutral-600);"><strong>Excellent!</strong> You have a strong profile. You likely qualify for direct PR pathways or top-tier student visas.</p>
+      </div>
+      
+      <div class="card text-center reveal stagger-2">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #fef3c7, #fde68a); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 2rem; color: #92400e;">
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <h3>50-69 Points</h3>
+        <p style="color: var(--neutral-600);"><strong>Good Potential.</strong> With some improvements (English score, experience), you can qualify for better pathways.</p>
+      </div>
+      
+      <div class="card text-center reveal stagger-3">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #fee2e2, #fecaca); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 2rem; color: #991b1b;">
+          <i class="fas fa-arrow-up"></i>
+        </div>
+        <h3>Below 50 Points</h3>
+        <p style="color: var(--neutral-600);"><strong>Student Pathway Recommended.</strong> Studying abroad first is your best route to eventually qualify for PR.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

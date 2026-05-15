@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin{% endblock %} - DGD Consult AU</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .admin-sidebar {
+      background: var(--primary-900);
+      color: white;
+      padding: var(--space-xl);
+      position: fixed;
+      width: 260px;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: var(--z-fixed);
+    }
+    .admin-main {
+      margin-left: 260px;
+      padding: var(--space-xl);
+      background: var(--neutral-50);
+      min-height: 100vh;
+    }
+    @media (max-width: 768px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform var(--transition-base);
+      }
+      .admin-sidebar.active {
+        transform: translateX(0);
+      }
+      .admin-main {
+        margin-left: 0;
+      }
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        DGD<span>Consult</span>
+      </div>
+      
+      <nav>
+        <ul class="admin-nav">
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+              <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+          </li>
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.contacts') }}" class="admin-nav-link {% if request.endpoint == 'admin.contacts' %}active{% endif %}">
+              <i class="fas fa-envelope"></i> Contacts
+            </a>
+          </li>
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.consultations') }}" class="admin-nav-link {% if request.endpoint == 'admin.consultations' %}active{% endif %}">
+              <i class="fas fa-calendar-check I'll continue building the remaining files to complete this comprehensive SaaS platform.
+
+---
+
+## CHUNK 13 (continued): Admin Templates & Payment Pages
+
+### `app/templates/admin/base.html` (continued)
+```html
+              </i> Consultations
+            </a>
+          </li>
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.payments') }}" class="admin-nav-link {% if request.endpoint == 'admin.payments' %}active{% endif %}">
+              <i class="fas fa-credit-card"></i> Payments
+            </a>
+          </li>
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.applications') }}" class="admin-nav-link {% if request.endpoint == 'admin.applications' %}active{% endif %}">
+              <i class="fas fa-file-alt"></i> Applications
+            </a>
+          </li>
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.manage_testimonials') }}" class="admin-nav-link {% if request.endpoint == 'admin.manage_testimonials' %}active{% endif %}">
+              <i class="fas fa-star"></i> Testimonials
+            </a>
+          </li>
+          <li class="admin-nav-item" style="margin-top: var(--space-xl); border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--space-xl);">
+            <a href="{{ url_for('main.index') }}" class="admin-nav-link" target="_blank">
+              <i class="fas fa-external-link-alt"></i> View Website
+            </a>
+          </li>
+          <li class="admin-nav-item">
+            <a href="{{ url_for('admin.logout') }}" class="admin-nav-link">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="admin-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

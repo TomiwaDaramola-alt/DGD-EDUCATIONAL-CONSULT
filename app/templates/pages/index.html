@@ -1,0 +1,519 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Study & Migrate Abroad{% endblock %}
+{% block meta_description %}DGD Consult AU - The foremost education and migration agency in Nigeria. Study in Australia, Canada, UK, USA, NZ. 167+ satisfied clients, expert team.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="particles" data-count="30"></div>
+  
+  <div class="container">
+    <div class="grid grid-2" style="align-items: center; gap: 4rem;">
+      <div class="hero-content">
+        <span class="hero-label">
+          <i class="fas fa-globe-americas"></i> Global Education Experts
+        </span>
+        <h1 class="hero-title">
+          Study & <span class="highlight">Migrate</span> Abroad
+        </h1>
+        <p class="hero-description">
+          We are The Foremost Education and Migration Agency in Nigeria & We Make your Study & Live Abroad Dream A Reality
+        </p>
+        <div class="hero-actions">
+          <a href="{{ url_for('main.contact') }}" class="btn btn-accent btn-lg">
+            <i class="fas fa-calendar-check"></i> Book Free Consultation
+          </a>
+          <a href="{{ url_for('main.eligibility_calculator') }}" class="btn btn-outline btn-lg" style="color: white; border-color: rgba(255,255,255,0.5);">
+            <i class="fas fa-calculator"></i> Check Eligibility
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number counter-value" data-target="167">0</div>
+            <div class="stat-label">Satisfied Clients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number counter-value" data-target="5">0</div>
+            <div class="stat-label">Expert Team</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number counter-value" data-target="25">0</div>
+            <div class="stat-label">Active Projects</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-image-wrapper reveal-right">
+        <div style="position: relative;">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=700&fit=crop" 
+               alt="Students studying abroad" 
+               class="hero-image"
+               style="border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.3);">
+          
+          <div class="hero-floating-card visa">
+            <div class="floating-icon">
+              <i class="fas fa-passport"></i>
+            </div>
+            <div>
+              <div class="floating-text">99% Visa Success</div>
+              <div class="floating-sub">Approval Rate</div>
+            </div>
+          </div>
+          
+          <div class="hero-floating-card university">
+            <div class="floating-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <div>
+              <div class="floating-text">50+ Universities</div>
+              <div class="floating-sub">Partner Institutions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <i class="fas fa-shield-alt"></i>
+        <span>Licensed & Registered</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-check-circle"></i>
+        <span>167+ Success Stories</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-headset"></i>
+        <span>24/7 Support</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-hand-holding-usd"></i>
+        <span>Money-Back Guarantee</span>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-globe"></i>
+        <span>6 Countries Covered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section section-padding">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal-left">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&h=600&fit=crop" 
+             alt="Our team at DGD Consult" 
+             class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&h=200&fit=crop" 
+             alt="Graduation celebration" 
+             class="about-img-accent">
+        <div class="about-experience">
+          <div class="about-exp-number">5+</div>
+          <div class="about-exp-text">Years of<br>Excellence</div>
+        </div>
+      </div>
+      
+      <div class="about-content reveal-right">
+        <span class="section-label">About Us</span>
+        <h2>Study & Work Abroad</h2>
+        <p>
+          DGD Consult was founded in 2019 with the goal of assisting students in achieving their study abroad goals. At our multinational study abroad company, we are dedicated to providing exceptional opportunities for students to engage in transformative study abroad experiences.
+        </p>
+        <p>
+          We believe that international education opens doors to new perspectives, cultural understanding, and personal growth. With our global network of partners and a commitment to excellence, we strive to make study abroad accessible, enriching, and unforgettable.
+        </p>
+        
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <i class="fas fa-globe-americas"></i>
+            </div>
+            <div class="about-feature-text">
+       <div class="about-feature-text">
+  <h4>Global Recognition</h4>
+  <p>
+    Partner universities in Australia, Canada, UK, Poland,
+    Norway, Sweden & Belgium
+  </p>
+</div>
+</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="about-feature-text">
+              <h4>Fast Processing</h4>
+              <p>Streamlined application process with higher visa approval rates</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <div class="about-feature-text">
+              <h4>Free Consultation</h4>
+              <p>Detailed guidance to save you stress and avoid costly mistakes</p>
+            </div>
+          </div>
+        </div>
+        
+        <a href="{{ url_for('main.about') }}" class="btn btn-primary mt-xl">
+          <i class="fas fa-arrow-right"></i> Read More About Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">Comprehensive solutions for your international education and migration journey</p>
+    </div>
+    
+    <div class="services-grid">
+      <div class="service-card reveal stagger-1">
+        <div class="service-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3>Study Abroad</h3>
+        <p>Complete guidance for university applications, admission processing, and enrollment in top institutions worldwide.</p>
+        <a href="{{ url_for('main.services') }}" class="service-link">
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-2">
+        <div class="service-icon">
+          <i class="fas fa-passport"></i>
+        </div>
+        <h3>Visa Application</h3>
+        <p>Expert visa processing with 99% success rate. We handle all documentation and submission requirements.</p>
+        <a href="{{ url_for('main.services') }}" class="service-link">
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-3">
+        <div class="service-icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h3>Exam Preparation</h3>
+        <p>IELTS, PTE, TOEFL, GRE, and GMAT coaching to help you achieve the scores needed for your dream university.</p>
+        <a href="{{ url_for('main.training') }}" class="service-link">
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-1">
+        <div class="service-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Migration Services</h3>
+        <p>Skilled migration, work visas, and permanent residency pathways for professionals and families.</p>
+        <a href="{{ url_for('main.migration_hub') }}" class="service-link">
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-2">
+        <div class="service-icon">
+          <i class="fas fa-hotel"></i>
+        </div>
+        <h3>Hotel Bookings</h3>
+        <p>Affordable accommodation arrangements for students and travelers in destination countries.</p>
+        <a href="{{ url_for('main.services') }}" class="service-link">
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-3">
+        <div class="service-icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+        <h3>Eligibility Check</h3>
+        <p>Free AI-powered assessment to determine your chances and best pathway for studying or migrating abroad.</p>
+        <a href="{{ url_for('main.eligibility_calculator') }}" class="service-link">
+          Check Now <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section section-padding">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal stagger-1">
+        <div class="stat-card-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-card-number counter-value" data-target="167">0</div>
+        <div class="stat-card-label">Satisfied Clients</div>
+      </div>
+      
+      <div class="stat-card reveal stagger-2">
+        <div class="stat-card-icon">
+          <i class="fas fa-user-tie"></i>
+        </div>
+        <div class="stat-card-number counter-value" data-target="5">0</div>
+        <div class="stat-card-label">Expert Consultants</div>
+      </div>
+      
+      <div class="stat-card reveal stagger-3">
+        <div class="stat-card-icon">
+          <i class="fas fa-project-diagram"></i>
+        </div>
+        <div class="stat-card-number counter-value" data-target="25">0</div>
+        <div class="stat-card-label">Active Projects</div>
+      </div>
+      
+      <div class="stat-card reveal stagger-4">
+        <div class="stat-card-icon">
+          <i class="fas fa-percentage"></i>
+        </div>
+        <div class="stat-card-number counter-value" data-target="99">0</div>
+        <div class="stat-card-label">% Visa Success</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us / Process Section -->
+<section class="process-section section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">Our Work Process</h2>
+      <p class="section-subtitle">Simple, transparent, and effective approach to your success</p>
+    </div>
+    
+    <div class="process-grid">
+      <div class="process-step reveal stagger-1">
+        <div class="process-number">01</div>
+        <h3>Free Consultation</h3>
+        <p>Book a free session with our experts to discuss your goals, budget, and timeline.</p>
+      </div>
+      
+      <div class="process-step reveal stagger-2">
+        <div class="process-number">02</div>
+        <h3>Profile Assessment</h3>
+        <p>We evaluate your academic background, work experience, and language skills.</p>
+      </div>
+      
+      <div class="process-step reveal stagger-3">
+        <div class="process-number">03</div>
+        <h3>Application</h3>
+        <p>We prepare and submit your university and visa applications with precision.</p>
+      </div>
+      
+      <div class="process-step reveal stagger-4">
+        <div class="process-number">04</div>
+        <h3>Success</h3>
+        <p>Receive your admission letter and visa, then prepare for your new journey!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Destinations Section -->
+<section class="destinations-section section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Popular Choices</span>
+      <h2 class="section-title">Study Abroad Destinations</h2>
+      <p class="section-subtitle">Top countries where we help students achieve their dreams</p>
+    </div>
+    
+    <div class="destinations-grid">
+      <div class="destination-card reveal stagger-1">
+        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=400&h=500&fit=crop" 
+             alt="Sydney Opera House, Australia"
+             loading="lazy">
+        <div class="destination-overlay">
+          <img src="https://flagcdn.com/w80/au.png" alt="Australia flag" class="destination-flag">
+          <h3 class="destination-name">Australia</h3>
+          <p class="destination-info">World-class universities, post-study work rights, PR pathways</p>
+          <a href="{{ url_for('main.destinations') }}" class="destination-link">
+            Explore <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="destination-card reveal stagger-2">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=500&fit=crop" 
+             alt="Toronto skyline, Canada"
+             loading="lazy">
+        <div class="destination-overlay">
+          <img src="https://flagcdn.com/w80/ca.png" alt="Canada flag" class="destination-flag">
+          <h3 class="destination-name">Canada</h3>
+          <p class="destination-info">Affordable education, friendly immigration policies, high quality of life</p>
+          <a href="{{ url_for('main.destinations') }}" class="destination-link">
+            Explore <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="destination-card reveal stagger-3">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=500&fit=crop" 
+             alt="London Big Ben, UK"
+             loading="lazy">
+        <div class="destination-overlay">
+          <img src="https://flagcdn.com/w80/gb.png" alt="UK flag" class="destination-flag">
+          <h3 class="destination-name">United Kingdom</h3>
+          <p class="destination-info">Historic institutions, 2-year post-study work visa, global recognition</p>
+          <a href="{{ url_for('main.destinations') }}" class="destination-link">
+            Explore <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-2xl">
+      <a href="{{ url_for('main.destinations') }}" class="btn btn-primary btn-lg">
+        <i class="fas fa-globe"></i> View All Destinations
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Success Stories</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-subtitle">Real stories from students who achieved their dreams with us</p>
+    </div>
+    
+    <div class="testimonials-slider">
+      {% if testimonials %}
+        {% for testimonial in testimonials %}
+        <div class="testimonial-card">
+          <p class="testimonial-quote">{{ testimonial.quote }}</p>
+          <div class="testimonial-author">
+            <img src="{{ testimonial.image_url or 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop' }}" 
+                 alt="{{ testimonial.name }}" 
+                 class="testimonial-avatar">
+            <div class="testimonial-info">
+              <div class="testimonial-name">{{ testimonial.name }}</div>
+              <div class="testimonial-detail">
+                {{ testimonial.university }}{% if testimonial.country %}, {{ testimonial.country }}{% endif %}
+              </div>
+              <div class="testimonial-rating">
+                {% for i in range(testimonial.rating or 5) %}
+                <i class="fas fa-star"></i>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="testimonial-card">
+          <p class="testimonial-quote">DGD Consult made my dream of studying in Australia come true. From university selection to visa approval, they handled everything professionally. I highly recommend their services!</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" 
+                 alt="Sarah Okafor" 
+                 class="testimonial-avatar">
+            <div class="testimonial-info">
+              <div class="testimonial-name">Sarah Okafor</div>
+              <div class="testimonial-detail">University of Melbourne, Australia</div>
+              <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card" style="display: none;">
+          <p class="testimonial-quote">The team at DGD Consult is exceptional. They helped me secure admission to a top Canadian university and my study permit was approved in just 3 weeks!</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" 
+                 alt="Emmanuel Adeyemi" 
+                 class="testimonial-avatar">
+            <div class="testimonial-info">
+              <div class="testimonial-name">Emmanuel Adeyemi</div>
+              <div class="testimonial-detail">University of Toronto, Canada</div>
+              <div class="testimonial-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card" style="display: none;">
+          <p class="testimonial-quote">I was confused about the entire process until I found DGD Consult. Their free consultation cleared all my doubts and now I'm studying in the UK!</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" 
+                 alt="Chioma Nwosu" 
+                 class="testimonial-avatar">
+            <div class="testimonial-info">
+              <div class="testimonial-name">Chioma Nwosu</div>
+       <div class="testimonial-card" style="display: none;">
+  <p class="testimonial-quote">
+    I was confused about the entire process until I found DGD Consult.
+    Their free consultation cleared all my doubts and now I'm studying in the UK!
+  </p>
+
+  <div class="testimonial-author">
+
+    <img
+      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop"
+      alt="Chioma Nwosu"
+      class="testimonial-avatar"
+    >
+
+    <div class="testimonial-info">
+
+      <div class="testimonial-name">
+        Chioma Nwosu
+      </div>
+
+      <div class="testimonial-detail">
+        University of Manchester, UK
+      </div>
+
+      <div class="testimonial-rating">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endif %}
+
+</div>
+</div>
+</section>
+      {% endblock %}

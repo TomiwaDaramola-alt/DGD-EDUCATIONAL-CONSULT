@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block meta_description %}DGD Consult AU - Premium Education & Migration Agency. Study & work in Australia, Canada, UK, USA, NZ. 167+ satisfied clients, 5 expert team members.{% endblock %}">
+  <meta name="keywords" content="study abroad, migration, visa, Australia, Canada, UK, USA, New Zealand, education consultant, IELTS, PTE">
+  <meta name="author" content="DGD Consult AU">
+  <meta name="theme-color" content="#0a2463">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="{% block og_title %}DGD Consult AU - Study & Migrate Abroad{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Premium Education & Migration Agency helping Africans study and work abroad.{% endblock %}">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80">
+  <meta property="og:url" content="{{ request.url }}">
+  <meta property="og:type" content="website">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}DGD Consult AU{% endblock %}">
+  <meta name="twitter:description" content="Study & Migrate Abroad with DGD Consult">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80">
+  
+  <title>{% block title %}DGD Consult AU{% endblock %} | Study & Migrate Abroad</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  
+  {% block extra_css %}{% endblock %}
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DGD Consult AU",
+    "url": "https://dgdconsult.com",
+    "logo": "https://dgdconsult.com/static/assets/logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+234-906-308-6017",
+      "contactType": "customer service",
+      "availableLanguage": ["English"]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3/5 Guider Court Johnston",
+      "addressLocality": "Johnston",
+      "addressRegion": "NT",
+      "postalCode": "0832",
+      "addressCountry": "AU"
+    },
+    "sameAs": [
+      "https://facebook.com/dgdconsult",
+      "https://instagram.com/dgdconsult",
+      "https://linkedin.com/company/dgdconsult"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Navigation -->
+  {% include 'includes/navbar.html' %}
+  
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  
+  <!-- Footer -->
+  {% include 'includes/footer.html' %}
+  
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/2349063086017?text=Hello%20DGD%20Consult!%20I%20would%20like%20to%20inquire%20about%20studying%20abroad." 
+       class="whatsapp-btn" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span class="whatsapp-tooltip">Chat with us</span>
+    </a>
+  </div>
+  
+  <!-- AI Chat Widget -->
+  <div class="ai-chat-widget" id="aiChatWidget">
+    <button class="ai-chat-toggle" id="aiChatToggle" aria-label="Chat with AI Assistant">
+      <i class="fas fa-robot"></i>
+    </button>
+    
+    <div class="ai-chat-panel" id="aiChatPanel">
+      <div class="ai-chat-header">
+        <div>
+          <h4><i class="fas fa-robot"></i> DGD AI Assistant</h4>
+          <span class="ai-chat-status">Online</span>
+        </div>
+        <button class="ai-chat-close" id="aiChatClose">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="ai-message bot">
+          <strong>👋 Hello!</strong><br>
+          I'm your AI immigration assistant. I can help you with:
+          <ul style="margin: 10px 0; padding-left: 20px;">
+            <li>Visa requirements & eligibility</li>
+            <li>University admissions guidance</li>
+            <li>Document checklists</li>
+            <li>Cost & timeline estimates</li>
+            <li>PR pathway planning</li>
+          </ul>
+          What would you like to know?
+        </div>
+      </div>
+      
+      <div class="ai-chat-suggestions" id="aiChatSuggestions">
+        <button class="ai-chat-suggestion" data-question="What are the requirements for Australian student visa?">
+          🇦🇺 Australia Student Visa
+        </button>
+        <button class="ai-chat-suggestion" data-question="How much does it cost to study in Canada?">
+          🇨🇦 Canada Costs
+        </button>
+        <button class="ai-chat-suggestion" data-question="What IELTS score do I need for UK universities?">
+          🇬🇧 UK IELTS Requirements
+        </button>
+        <button class="ai-chat-suggestion" data-question="How do I get permanent residency after studying?">
+          🎯 PR Pathways
+        </button>
+      </div>
+      
+      <div class="ai-chat-input">
+        <input type="text" id="aiChatInput" placeholder="Type your question..." autocomplete="off">
+        <button class="ai-chat-send" id="aiChatSend">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/slider.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/whatsapp.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ai-chat.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/eligibility-checker.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  
+  {% block extra_js %}{% endblock %}
+  
+  <!-- Google Analytics (replace with your ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
+</body>
+</html>

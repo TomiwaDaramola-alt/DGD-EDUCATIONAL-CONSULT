@@ -1,0 +1,132 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Our Services{% endblock %}
+{% block meta_description %}Comprehensive study abroad and migration services: university admissions, visa processing, exam preparation, hotel bookings, and more.{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>Our Services</h1>
+    <p>End-to-end solutions for your international journey</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Comprehensive Services</h2>
+      <p class="section-subtitle">From first consultation to landing in your dream country</p>
+    </div>
+    
+    <div class="services-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="service-card reveal stagger-1" style="padding: var(--space-3xl);">
+        <div class="service-icon" style="width: 80px; height: 80px; font-size: 2rem;">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3>Study Abroad Consultation</h3>
+        <p>Personalized guidance to help you choose the right university, course, and country based on your profile, budget, and career goals. We partner with 50+ universities across 6 countries.</p>
+        <ul style="margin: var(--space-lg) 0; padding-left: var(--space-lg); color: var(--neutral-600);">
+          <li>University shortlisting</li>
+          <li>Course selection</li>
+          <li>Application preparation</li>
+          <li>Scholarship guidance</li>
+          <li>Admission follow-up</li>
+        </ul>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Book Consultation
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-2" style="padding: var(--space-3xl);">
+        <div class="service-icon" style="width: 80px; height: 80px; font-size: 2rem;">
+          <i class="fas fa-passport"></i>
+        </div>
+        <h3>Visa Application Services</h3>
+        <p>Expert visa processing with a 99% success rate. We handle all visa types including student visas, visitor visas, work visas, and permanent residency applications.</p>
+        <ul style="margin: var(--space-lg) 0; padding-left: var(--space-lg); color: var(--neutral-600);">
+          <li>Document checklist preparation</li>
+          <li>Application form filling</li>
+          <li>SOP/GTE writing</li>
+          <li>Biometrics appointment</li>
+          <li>Visa interview preparation</li>
+        </ul>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Start Your Visa
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-1" style="padding: var(--space-3xl);">
+        <div class="service-icon" style="width: 80px; height: 80px; font-size: 2rem;">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h3>Exam Preparation</h3>
+        <p>Achieve the scores you need with our expert coaching. We offer both online and in-person classes for all major English proficiency and standardized tests.</p>
+        <ul style="margin: var(--space-lg) 0; padding-left: var(--space-lg); color: var(--neutral-600);">
+          <li>IELTS Academic & General</li>
+          <li>PTE Academic</li>
+          <li>TOEFL iBT</li>
+          <li>GRE & GMAT</li>
+          <li>Mock tests & feedback</li>
+        </ul>
+        <a href="{{ url_for('main.training') }}" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Register for Classes
+        </a>
+      </div>
+      
+      <div class="service-card reveal stagger-2" style="padding: var(--space-3xl);">
+        <div class="service-icon" style="width: 80px; height: 80px; font-size: 2rem;">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Migration & PR Services</h3>
+        <p>Comprehensive migration services for skilled workers, families, and professionals seeking permanent residency in Australia, Canada, and other countries.</p>
+        <ul style="margin: var(--space-lg) 0; padding-left: var(--space-lg); color: var(--neutral-600);">
+          <li>Skills assessment</li>
+          <li>Expression of Interest (EOI)</li>
+          <li>State nomination</li>
+          <li>PR application</li>
+          <li>Post-landing services</li>
+        </ul>
+        <a href="{{ url_for('main.migration_hub') }}" class="btn btn-primary">
+          <i class="fas fa-calendar-check"></i> Explore Pathways
+        </a>
+      </div>
+    </div>
+    
+    <!-- Service Stats -->
+    <div class="card" style="margin-top: var(--space-3xl); background: linear-gradient(135deg, var(--primary-800), var(--primary-700)); color: white;">
+      <div class="grid grid-4" style="text-align: center;">
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;">99%</div>
+          <div style="opacity: 0.9;">Visa Success Rate</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;">95%</div>
+          <div style="opacity: 0.9;">Admission Success</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;">50+</div>
+          <div style="opacity: 0.9;">Partner Universities</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;">6</div>
+          <div style="opacity: 0.9;">Countries Covered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section-padding">
+  <div class="container">
+    <div class="cta-content reveal">
+      <h2>Not Sure Which Service You Need?</h2>
+      <p>Book a free consultation and let our experts recommend the best pathway for your specific situation.</p>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-accent btn-lg">
+        <i class="fas fa-calendar-check"></i> Book Free Consultation
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

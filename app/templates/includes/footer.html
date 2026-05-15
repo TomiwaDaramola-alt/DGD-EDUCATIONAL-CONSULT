@@ -1,0 +1,101 @@
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <div class="logo-text">DGD<span>Consult</span></div>
+        <p>Your trusted partner for international education and migration. Founded in 2019, we've helped 167+ clients achieve their dreams of studying and working abroad.</p>
+        <div class="footer-social">
+          <a href="https://facebook.com/dgdconsult" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com/dgdconsult" target="_blank" rel="noopener" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://twitter.com/dgdconsult" target="_blank" rel="noopener" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://linkedin.com/company/dgdconsult" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://wa.me/2349063086017" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.index') }}"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="{{ url_for('main.about') }}"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          <li><a href="{{ url_for('main.services') }}"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="{{ url_for('main.destinations') }}"><i class="fas fa-chevron-right"></i> Destinations</a></li>
+          <li><a href="{{ url_for('main.admissions') }}"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+          <li><a href="{{ url_for('main.migration_hub') }}"><i class="fas fa-chevron-right"></i> Migration Hub</a></li>
+        </ul>
+      </div>
+      
+      <!-- Services -->
+      <div class="footer-column">
+        <h4>Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.services') }}"><i class="fas fa-chevron-right"></i> Study Abroad</a></li>
+          <li><a href="{{ url_for('main.services') }}"><i class="fas fa-chevron-right"></i> Visa Application</a></li>
+          <li><a href="{{ url_for('main.services') }}"><i class="fas fa-chevron-right"></i> Exam Preparation</a></li>
+          <li><a href="{{ url_for('main.services') }}"><i class="fas fa-chevron-right"></i> Hotel Bookings</a></li>
+          <li><a href="{{ url_for('main.training') }}"><i class="fas fa-chevron-right"></i> IELTS/PTE Training</a></li>
+          <li><a href="{{ url_for('main.eligibility_calculator') }}"><i class="fas fa-chevron-right"></i> Eligibility Check</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact Info -->
+      <div class="footer-column">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Head Office</strong><br>
+            3/5 Guider Court Johnston, NT<br>
+            Australia, Postcode 0832
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Email Us</strong><br>
+            <a href="mailto:info@dgdconsult.com">info@dgdconsult.com</a><br>
+            <a href="mailto:admin@dgdconsult.com">admin@dgdconsult.com</a>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <strong>Phone Number</strong><br>
+            <a href="tel:+2349063086017">+234 906 308 6017</a>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Working Hours</strong><br>
+            Mon - Fri: 9:00 AM - 6:00 PM<br>
+            Sat: 10:00 AM - 2:00 PM
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2024 DGD Consult AU. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="{{ url_for('pages.privacy_policy') }}">Privacy Policy</a>
+        <a href="{{ url_for('pages.terms_of_service') }}">Terms of Service</a>
+        <a href="{{ url_for('pages.refund_policy') }}">Refund Policy</a>
+        <a href="{{ url_for('main.faq') }}">FAQ</a>
+      </div>
+    </div>
+  </div>
+</footer>
